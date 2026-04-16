@@ -1,1 +1,187 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impactus Academia</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  background:#0a0a0a;
+  color:white;
+}
+
+header {
+  display:flex;
+  justify-content:space-between;
+  padding:15px;
+  background:black;
+}
+
+nav a {
+  margin:0 10px;
+  color:#00ff88;
+  text-decoration:none;
+}
+
+.hero {
+  text-align:center;
+  padding:60px 20px;
+}
+
+button {
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  background:#00ff88;
+  cursor:pointer;
+}
+
+.cards {
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.card {
+  background:#111;
+  padding:20px;
+  border-radius:10px;
+  text-align:center;
+  width:200px;
+}
+
+.destaque {
+  border:2px solid #00ff88;
+}
+
+section {
+  padding:30px;
+  text-align:center;
+}
+
+input {
+  display:block;
+  margin:10px auto;
+  padding:10px;
+  border-radius:8px;
+  border:none;
+  width:200px;
+}
+
+footer {
+  background:black;
+  text-align:center;
+  padding:15px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <h1>Impactus Academia</h1>
+  <nav>
+    <a href="#planos">Planos</a>
+    <a href="#horarios">Horários</a>
+    <a href="#treinos">Treinos</a>
+    <a href="#inscricao">Inscrição</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Transforme seu corpo na Impactus</h2>
+  <p>Estrutura premium • Equipamentos modernos • Resultados reais</p>
+  <button onclick="document.getElementById('planos').scrollIntoView()">Ver Planos</button>
+</section>
+
+<section id="planos">
+  <h2>💳 Planos</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Básico</h3>
+      <p>R$ 59/mês</p>
+      <button onclick="pagar('Básico')">Assinar</button>
+    </div>
+
+    <div class="card destaque">
+      <h3>Premium</h3>
+      <p>R$ 89/mês</p>
+      <button onclick="pagar('Premium')">Assinar</button>
+    </div>
+
+    <div class="card">
+      <h3>VIP</h3>
+      <p>R$ 129/mês</p>
+      <button onclick="pagar('VIP')">Assinar</button>
+    </div>
+  </div>
+</section>
+
+<section id="horarios">
+  <h2>⏰ Horários</h2>
+  <p>Seg a Sex: 05h às 23h</p>
+  <p>Sábado: 08h às 18h</p>
+  <p>Domingo: 08h às 12h</p>
+</section>
+
+<section id="treinos">
+  <h2>💪 Treinos</h2>
+  <button onclick="gerarTreino()">Gerar treino personalizado</button>
+  <div id="treino"></div>
+</section>
+
+<section id="inscricao">
+  <h2>📝 Inscreva-se</h2>
+
+  <input type="text" id="nome" placeholder="Seu nome">
+  <input type="email" id="email" placeholder="Seu email">
+  <button onclick="inscrever()">Cadastrar</button>
+
+  <p id="msg"></p>
+</section>
+
+<footer>
+  <p>📍 Catarina - CE</p>
+  <p>© 2026 Impactus Academia</p>
+</footer>
+
+<script>
+function pagar(plano){
+  alert("Plano " + plano + " selecionado. Aqui entra pagamento real (Pix/cartão).");
+}
+
+function inscrever(){
+  let nome = document.getElementById("nome").value;
+  let email = document.getElementById("email").value;
+
+  if(!nome || !email){
+    alert("Preencha os dados");
+    return;
+  }
+
+  localStorage.setItem("aluno", nome);
+  document.getElementById("msg").innerText = "Cadastro realizado!";
+}
+
+function gerarTreino(){
+  let treinos = [
+    "Peito + Tríceps",
+    "Costas + Bíceps",
+    "Perna completa",
+    "Cardio + Abdômen"
+  ];
+
+  let sorteio = treinos[Math.floor(Math.random()*treinos.length)];
+  document.getElementById("treino").innerText = sorteio;
+}
+</script>
+
+</body>
+</html>
